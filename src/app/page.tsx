@@ -1,12 +1,11 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Globe, Heart, Share, Copy } from 'lucide-react';
+import { Globe, Heart, Share, Copy, ChevronDown } from 'lucide-react';
 import Image from 'next/image'; // استيراد مكون الصورة المحسن
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import VisitorTracker from '@/components/VisitorTracker';
-import FAQ from '@/components/FAQ';
 import Contact from '@/components/Contact';
 import ScrollToTop from '@/components/ScrollToTop';
 
@@ -17,6 +16,42 @@ const translations = {
     offerTitle: "Unlock Your Cyber Arsenal",
     openChat: "Open Bot",
     mainTitle: "SOFAINE ROBOT",
+    copyBtn: 'Copy @sofainerobot',
+    copiedBtn: 'Copied! ✅',
+    shareBtn: 'Share Website',
+    supportBtn: 'Join Support Channel',
+    supportProjectBtn: 'Support the Project',
+    copyLinkAlert: 'Link copied to clipboard: https://sofainerobot.vercel.app',
+    copyLinkPrompt: 'Copy this link: https://sofainerobot.vercel.app',
+    faqTitle: 'Frequently Asked Questions',
+    faqHaveMore: 'Have more questions? Reach out via Telegram.',
+    faqs: [
+      {
+        question: "Is the bot free?",
+        answer:
+          "Yes. SOFAINE ROBOT is free to use for basic features. Advanced tools, exclusive exploits, and premium AI models require a paid tier.",
+      },
+      {
+        question: "How do I use the bot?",
+        answer:
+          "Open the bot via Telegram using the \"Open Bot\" button on the landing page, then follow the on-screen commands to start exploring.",
+      },
+      {
+        question: "Is my data secure?",
+        answer:
+          "Absolutely. All communications are end-to-end encrypted and we never store or log your personal data on our servers.",
+      },
+      {
+        question: "Which platforms are supported?",
+        answer:
+          "The bot works on Telegram (mobile and desktop), the web, and any device that can run a Telegram client.",
+      },
+      {
+        question: "How do I report a bug or get support?",
+        answer:
+          "Reach out to us directly via our Telegram support channel linked on the landing page. We respond as fast as possible.",
+      },
+    ],
     features: [
       { title: "Exclusive Zero-Day & Git Exploits", desc: "Stay ahead with real-time, exclusive access to the latest vulnerabilities and advanced Git exploits." },
       { title: "Next-Gen AI Arsenal", desc: "Supercharge your workflow with state-of-the-art AI models engineered for elite performance." },
@@ -29,6 +64,42 @@ const translations = {
     offerTitle: "Débloquez votre Arsenal Cyber",
     openChat: "Ouvrir le Bot",
     mainTitle: "SOFAINE ROBOT",
+    copyBtn: 'Copier @sofainerobot',
+    copiedBtn: 'Copié ! ✅',
+    shareBtn: 'Partager le site web',
+    supportBtn: 'Rejoindre le canal de support',
+    supportProjectBtn: 'Soutenir le projet',
+    copyLinkAlert: 'Lien copié dans le presse-papiers : https://sofainerobot.vercel.app',
+    copyLinkPrompt: 'Copiez ce lien : https://sofainerobot.vercel.app',
+    faqTitle: 'Foire aux questions',
+    faqHaveMore: 'Vous avez d\'autres questions ? Contactez-nous sur Telegram.',
+    faqs: [
+      {
+        question: "Le bot est-il gratuit ?",
+        answer:
+          "Oui. SOFAINE ROBOT est gratuit pour les fonctionnalités de base. Les outils avancés, les exploits exclusifs et les modèles d'IA premium nécessitent un abonnement payant.",
+      },
+      {
+        question: "Comment utiliser le bot ?",
+        answer:
+          "Ouvrez le bot via Telegram à l'aide du bouton \"Ouvrir le Bot\" sur la page d'accueil, puis suivez les commandes à l'écran pour commencer à explorer.",
+      },
+      {
+        question: "Mes données sont-elles sécurisées ?",
+        answer:
+          "Absolument. Toutes les communications sont chiffrées de bout en bout et nous ne stockons ni ne consignons jamais vos données personnelles sur nos serveurs.",
+      },
+      {
+        question: "Quelles plateformes sont prises en charge ?",
+        answer:
+          "Le bot fonctionne sur Telegram (mobile et bureau), le web, et tout appareil capable d'exécuter un client Telegram.",
+      },
+      {
+        question: "Comment signaler un bug ou obtenir de l'aide ?",
+        answer:
+          "Contactez-nous directement via notre canal de support Telegram lié sur la page d'accueil. Nous répondons dans les plus brefs délais.",
+      },
+    ],
     features: [
       { title: "Exploits Zero-Day & Git", desc: "Gardez une longueur d'avance avec un accès exclusif aux dernières vulnérabilités et exploits Git." },
       { title: "Arsenal d'IA de Nouvelle Génération", desc: "Boostez votre flux de travail avec des modèles d'IA de pointe conçus pour la performance." },
@@ -41,6 +112,42 @@ const translations = {
     offerTitle: "اكتشف ترسانتك السيبرانية",
     openChat: "افتح البوت",
     mainTitle: "سفيان روبوت",
+    copyBtn: 'نسخ @sofainerobot',
+    copiedBtn: 'تم النسخ! ✅',
+    shareBtn: 'مشاركة الموقع الإلكتروني',
+    supportBtn: 'انضم إلى قناة الدعم',
+    supportProjectBtn: 'دعم المشروع',
+    copyLinkAlert: 'تم نسخ الرابط إلى الحافظة: https://sofainerobot.vercel.app',
+    copyLinkPrompt: 'انسخ هذا الرابط: https://sofainerobot.vercel.app',
+    faqTitle: 'الأسئلة الشائعة',
+    faqHaveMore: 'لديك المزيد من الأسئلة؟ تواصل معنا عبر تيليجرام.',
+    faqs: [
+      {
+        question: "هل البوت مجاني؟",
+        answer:
+          "نعم. SOFAINE ROBOT مجاني للاستخدام للميزات الأساسية. الأدوات المتقدمة والاستضافات الحصرية ونماذج الذكاء الاصطناعي المميزة تتطلب مستوى مدفوع.",
+      },
+      {
+        question: "كيف يمكنني استخدام البوت؟",
+        answer:
+          "افتح البوت عبر تيليجرام باستخدام زر \"افتح البوت\" في صفحة الهبوط، ثم اتبع الأوامر التي تظهر على الشاشة لبدء الاستكشاف.",
+      },
+      {
+        question: "هل بياناتي آمنة؟",
+        answer:
+          "بالتأكيد. جميع الاتصالات مشفرة من طرف إلى طرف، ونحن لا نخزن أو نسجل أي بيانات شخصية على خوادمنا.",
+      },
+      {
+        question: "أي المنصات مدعومة؟",
+        answer:
+          "يعمل البوت على تيليجرام (الهاتف وسطح المكتب)، والويب، وأي جهاز يمكنه تشغيل عميل تيليجرام.",
+      },
+      {
+        question: "كيف أبلغ عن عطل أو أحصل على الدعم؟",
+        answer:
+          "تواصل معنا مباشرة عبر قناة الدعم على تيليجرام المرتبطة في صفحة الهبوط. نحن نستجيب بأسرع ما يمكن.",
+      },
+    ],
     features: [
       { title: "ثغرات حصرية ومتقدمة", desc: "ابق في الطليعة مع وصول فوري وحصري لأحدث الثغرات وتحديثات Git المتقدمة." },
       { title: "ترسانة الذكاء الاصطناعي", desc: "ضاعف إنتاجيتك باستخدام أحدث نماذج الذكاء الاصطناعي المصممة للأداء الاحترافي." },
@@ -66,6 +173,7 @@ export default function Page() {
   };
 
   const [copied, setCopied] = useState(false);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const handleCopyUsername = async () => {
     try {
@@ -115,10 +223,10 @@ export default function Page() {
   const fallbackCopy = async () => {
     try {
       await navigator.clipboard.writeText('https://sofainerobot.vercel.app');
-      alert('Link copied to clipboard: https://sofainerobot.vercel.app');
+      alert(t.copyLinkAlert);
     } catch (err) {
       // Last resort: show the URL in a prompt so the user can copy it manually.
-      window.prompt('Copy this link:', 'https://sofainerobot.vercel.app');
+      window.prompt(t.copyLinkPrompt, 'https://sofainerobot.vercel.app');
     }
   };
 
@@ -189,7 +297,7 @@ export default function Page() {
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 border border-white/20 rounded-full text-xs font-semibold text-white hover:bg-white/20 transition-all active:scale-95"
           >
             <Copy className="w-3 h-3" />
-            {copied ? 'Copied! ✅' : 'Copy @sofainerobot'}
+            {copied ? t.copiedBtn : t.copyBtn}
           </button>
         </motion.div>
 
@@ -220,7 +328,7 @@ export default function Page() {
           className="w-full max-w-lg inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full text-white font-semibold text-sm shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:from-purple-600 hover:to-pink-600 transition-all"
         >
           <Share className="w-4 h-4" />
-          Share Website
+          {t.shareBtn}
         </button>
 
         <motion.div
@@ -247,7 +355,43 @@ export default function Page() {
         </motion.div>
 
         {/* FAQ Section */}
-        <FAQ />
+        <section className="w-full max-w-2xl mt-16 mb-12 px-4">
+          <div className="relative bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-1 shadow-[0_0_40px_rgba(0,0,0,0.6)] overflow-hidden group">
+            <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-purple-500/10 to-pink-500/10 blur-[60px] opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
+            <h2 className="text-2xl sm:text-3xl font-bold text-white text-center mb-10 tracking-widest font-[family-name:var(--font-orbitron)] uppercase">
+              {t.faqTitle}
+            </h2>
+            <div className="space-y-2.5 px-4">
+              {t.faqs.map((faq, index) => (
+                <div
+                  key={index}
+                  className="border border-white/10 rounded-xl bg-white/5 transition-all duration-300 group/item hover:border-purple-500/40 hover:bg-white/10"
+                >
+                  <button
+                    onClick={() => setOpenIndex(openIndex === index ? null : index)}
+                    aria-expanded={openIndex === index}
+                    className="w-full flex items-center justify-between px-6 py-4 text-left text-sm font-medium text-gray-200 hover:text-white transition-colors focus:outline-none"
+                  >
+                    <span>{faq.question}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-gray-500 transition-transform duration-300 ${
+                        openIndex === index ? 'rotate-180 text-purple-400' : ''
+                      }`}
+                    />
+                  </button>
+                  {openIndex === index && (
+                    <div className="px-6 pb-4 text-sm text-gray-400 leading-relaxed border-t border-white/5">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+          <p className="mt-6 text-center text-xs text-gray-500 uppercase tracking-wider">
+            {t.faqHaveMore}
+          </p>
+        </section>
 
         {/* Contact Section */}
         <Contact />
@@ -268,7 +412,7 @@ export default function Page() {
           >
             <path d="M5.275 1.84A7.98 7.98 0 0 0 1.195 8.597c0 2.844 1.584 5.325 3.998 6.773l-.065.183c-.376 1.055-.442 1.794-.225 2.273q.185.412.75.412h.002l.001-.001.07-.001c.418 0 .743-.301.831-.75l.218-1.057c.092-.446.797-.542 1.221-.221l.413.314q.295.213.724.212.757 0 1.29-.585c.44-.482.487-.84.158-1.43l-.183-.326c-.26-.464-.22-.744.074-1.056l.57-.607c.326-.346.716-.28 1.168-.127l.44.146c.396.133.681.418.816.816l.107.312c.098.291.407.825.407.825q.197.579 1.13.432c.685-.112.83-.236 1.083-.332l.294-.111c.45-.169.878-.082 1.178.07l.47.24c.482.253.729.764.523 1.227l-.183.41c-.158.358-.236.636-.17.838l.053.158c.186.602.243.884-.041 1.118l-.44.365c-.535.443-.837.564-1.219.412l-.47-.186c-.393-.155-.75-.524-.98-1.025l-.182-.395c-.186-.402-.13-.756.148-1.062l.545-.604c.399-.443.583-.647.347-1.042l-.084-.146c-.205-.345-.31-.536-.293-.693l.009-.08c.02-.142.034-.268.034-.382q0-.121-.009-.236l-.007-.076c-.013-.146-.04-.299-.088-.461l-.053-.184c-.11-.377-.212-.75-.134-1.05l.012-.047c.032-.204.08-.406.167-.614l.084-.203c.117-.287.12-.384.021-.594l-.027-.058c-.088-.186-.307-.547-.604-.816l-.156-.142c-.388-.346-.621-.397-1.099-.321l-.36.058c-.658.104-1.292.491-1.696 1.248l-.11.206c-.249.466-.152.699-.066.83l.016.024c.256.398.099.776-.036.987l-.212.33c-.358.556-.368.95-.013 1.36l.184.215c.292.334.441.511.384.772l-.027.128c-.047.219-.037.442.03.66l.049.154c.106.333.286.723.38.96l.034.084c.064.157.07.215.053.267l-.008.026c-.024.079-.059.186-.108.3l-.06.142c-.083.204-.126.23-.228.257l-.078.021c-.134.035-.188.019-.276-.038l-.13-.085c-.217-.14-.592-.567-.897-1.328l-.054-.134c-.12-.3-.204-.634-.217-1.002l-.003-.066c-.004-.071-.007-.138-.009-.205l-.001-.036c0-.105.006-.215.018-.325l.01-.089c.007-.087.017-.178.033-.272l.017-.095c.035-.193.06-.352.074-.483l.014-.136c.01-.125.011-.243.003-.357l-.002-.038c-.002-.03-.008-.066-.012-.099l-.004-.032c-.01-.092-.017-.188-.02-.286l-.001-.03c-.001-.035-.006-.073-.009-.109l-.004-.036c-.005-.056-.009-.113-.012-.17l-.002-.047c-.002-.04-.005-.08-.006-.12l-.001-.03c0-.016-.001-.033-.002-.05l-.001-.014c-.001-.012-.002-.023-.002-.035l-.001-.01c-.001-.009-.001-.018-.001-.027V8.597c0-2.091-.8-4.027-2.167-5.471C4.09 1.527 4.675 1.84 5.275 1.84z" />
           </svg>
-          Join Support Channel
+          {t.supportBtn}
         </a>
 
         {/* Support the Project */}
@@ -278,7 +422,7 @@ export default function Page() {
             className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full text-white font-semibold text-sm shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:from-purple-600 hover:to-pink-600 transition-all"
           >
             <Heart className="w-4 h-4" />
-            Support the Project
+            {t.supportProjectBtn}
           </a>
           <Image
             src="/sa-logo.png"
