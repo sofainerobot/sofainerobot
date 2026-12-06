@@ -55,8 +55,8 @@ export default async function RootLayout({
   const nonce = headersList.get('x-nonce') ?? undefined;
 
   return (
-    <html lang="en" className="dark">
-      <body className={`${orbitron.variable} text-white antialiased`}>
+    <html lang="en" className="dark bg-[#050505]">
+      <body className={`${orbitron.variable} text-white antialiased bg-[#050505] overflow-x-hidden`}>
         {children}
       </body>
     </html>

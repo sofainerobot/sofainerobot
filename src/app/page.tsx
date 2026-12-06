@@ -32,6 +32,15 @@ const translations = {
     contactSend: 'Send Message',
     copyLinkAlert: 'Link copied to clipboard: https://sofainerobot.vercel.app',
     copyLinkPrompt: 'Copy this link: https://sofainerobot.vercel.app',
+    /* Chat Simulator */
+    chatUser: 'Find vulnerabilities in this code',
+    chatTyping: 'Sofaine Robot is typing...',
+    chatBot: 'Scanning... 3 Zero-Days found',
+    chatFooter: 'Encrypted end-to-end • Demo simulation',
+    /* Terminal Block */
+    terminalInstall: 'npm install sofaine-robot',
+    terminalInitializing: 'Initializing secure connection...',
+    terminalStatus: 'Status: ONLINE.',
     faqTitle: 'Frequently Asked Questions',
     faqHaveMore: 'Have more questions? Reach out via Telegram.',
     faqs: [
@@ -89,6 +98,15 @@ const translations = {
     contactSend: 'Envoyer le message',
     copyLinkAlert: 'Lien copié dans le presse-papiers : https://sofainerobot.vercel.app',
     copyLinkPrompt: 'Copiez ce lien : https://sofainerobot.vercel.app',
+    /* Chat Simulator */
+    chatUser: 'Trouver des vulnérabilités dans ce code',
+    chatTyping: 'Sofaine Robot écrit...',
+    chatBot: 'Analyse... 3 Zero-Days trouvés',
+    chatFooter: 'Chiffrement de bout en bout • Démonstration',
+    /* Terminal Block */
+    terminalInstall: 'npm install sofaine-robot',
+    terminalInitializing: 'Initialisation de la connexion sécurisée...',
+    terminalStatus: 'Statut : EN LIGNE.',
     faqTitle: 'Foire aux questions',
     faqHaveMore: 'Vous avez d\'autres questions ? Contactez-nous sur Telegram.',
     faqs: [
@@ -146,6 +164,15 @@ const translations = {
     contactSend: 'إرسال الرسالة',
     copyLinkAlert: 'تم نسخ الرابط إلى الحافظة: https://sofainerobot.vercel.app',
     copyLinkPrompt: 'انسخ هذا الرابط: https://sofainerobot.vercel.app',
+    /* Chat Simulator */
+    chatUser: 'ابحث عن ثغرات في هذا الكود',
+    chatTyping: 'سفيان روبوت يكتب...',
+    chatBot: 'جاري المسح... تم العثور على 3 ثغرات يوم الصفر',
+    chatFooter: 'تشفير من طرف إلى طرف • محاكاة توضيحية',
+    /* Terminal Block */
+    terminalInstall: 'npm install sofaine-robot',
+    terminalInitializing: 'جارٍ تهيئة الاتصال الآمن...',
+    terminalStatus: 'الحالة:متصل.',
     faqTitle: 'الأسئلة الشائعة',
     faqHaveMore: 'لديك المزيد من الأسئلة؟ تواصل معنا عبر تيليجرام.',
     faqs: [
@@ -194,19 +221,28 @@ function MatrixBackground() {
   const rafRef = useRef<ReturnType<typeof requestAnimationFrame> | null>(null);
   const activeRef = useRef(true);
   const lastTimeRef = useRef(0);
+  // Disable the canvas entirely on very small screens to prevent lag on low-end phones.
+  const [enabled, setEnabled] = useState(window.innerWidth >= 480);
 
   useEffect(() => {
+    const onResize = () => setEnabled(window.innerWidth >= 480);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return undefined;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return undefined;
 
     const isMobile = window.innerWidth < 768;
     // Larger glyphs on mobile => fewer columns => less fillText work per frame.
-    const fontSize = isMobile ? 16 : 15;
-    const minSpeed = isMobile ? 0.8 : 1.5;
-    const maxSpeed = isMobile ? 1.6 : 3.0;
-    // Cap at ~30fps (33ms per frame) to save battery on low-end phones.
-    const frameInterval = 33;
+    const fontSize = isMobile ? 18 : 15;
+    const minSpeed = isMobile ? 0.6 : 1.5;
+    const maxSpeed = isMobile ? 1.2 : 3.0;
+    // Cap frame rate: ~25fps on mobile, ~30fps on desktop, to save battery.
+    const frameInterval = isMobile ? 40 : 33;
 
     let width = 0;
     let height = 0;
@@ -269,7 +305,9 @@ function MatrixBackground() {
       document.removeEventListener('visibilitychange', onVisibilityChange);
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, []);
+  }, [enabled]);
+
+  if (!enabled) return null;
 
   return (
     <canvas
@@ -283,7 +321,16 @@ function MatrixBackground() {
 /* ------------------------------------------------------------------ */
 /* Feature 3: Mock Telegram Chat Simulator                            */
 /* ------------------------------------------------------------------ */
-function TelegramChatSimulator() {
+function TelegramChatSimulator({
+  t,
+}: {
+  t: {
+    chatUser: string;
+    chatTyping: string;
+    chatBot: string;
+    chatFooter: string;
+  };
+}) {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
@@ -330,7 +377,7 @@ function TelegramChatSimulator() {
                     className="flex justify-end"
                   >
                     <div className="bg-cyan-500/20 border border-cyan-500/30 rounded-2xl rounded-tr-none px-3 py-2.5 text-cyan-100 text-xs max-w-[82%] shadow-sm">
-                      Find vulnerabilities in this code
+                      {t.chatUser}
                     </div>
                     <div className="text-[10px] text-gray-500 text-right mt-1">You • now</div>
                   </motion.div>
@@ -344,7 +391,7 @@ function TelegramChatSimulator() {
                     transition={{ duration: 0.3 }}
                     className="flex items-start gap-2 px-3 py-1"
                   >
-                    <span className="text-[10px] text-gray-500 self-end">Sofaine Robot</span>
+                    <span className="text-[10px] text-gray-500 self-end">{t.chatTyping}</span>
                     <div className="flex gap-1">
                       {[0, 1, 2].map((i) => (
                         <motion.div
@@ -372,7 +419,7 @@ function TelegramChatSimulator() {
                     className="flex justify-start"
                   >
                     <div className="bg-white/5 border border-white/10 rounded-2xl rounded-tl-none px-3 py-2.5 text-gray-200 text-xs max-w-[82%] shadow-sm">
-                      Scanning... 3 Zero-Days found
+                      {t.chatBot}
                     </div>
                     <div className="text-[10px] text-gray-600 mt-1">Sofaine Robot • now</div>
                   </motion.div>
@@ -381,7 +428,7 @@ function TelegramChatSimulator() {
             </div>
           </div>
           <div className="px-3 pb-2 text-[10px] text-gray-600 text-center">
-            Encrypted end-to-end &bull; Demo simulation
+            {t.chatFooter}
           </div>
         </div>
       </motion.div>
@@ -614,9 +661,9 @@ export default function Page() {
               <div className="w-3 h-3 rounded-full bg-green-500" />
             </div>
             <div className="p-6 bg-black/60 text-green-400 font-mono text-sm leading-relaxed overflow-x-auto">
-              <div className="whitespace-pre-wrap break-words">&gt; npm install sofaine-robot</div>
-              <div className="whitespace-pre-wrap break-words">&gt; Initializing secure connection...</div>
-              <div className="whitespace-pre-wrap break-words">&gt; Status: ONLINE.<span className="animate-blink">_</span></div>
+              <div className="whitespace-pre-wrap break-words">&gt; {t.terminalInstall}</div>
+              <div className="whitespace-pre-wrap break-words">&gt; {t.terminalInitializing}</div>
+              <div className="whitespace-pre-wrap break-words">&gt; {t.terminalStatus}<span className="animate-blink">_</span></div>
             </div>
           </div>
         </div>
@@ -661,7 +708,7 @@ export default function Page() {
         </section>
 
         {/* Feature 3: Mock Telegram Chat Simulator */}
-        <TelegramChatSimulator />
+        <TelegramChatSimulator t={t} />
 
         {/* Contact Section */}
         <Contact t={t} />
