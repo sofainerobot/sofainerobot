@@ -56,7 +56,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className="dark">
-      <body className={`${orbitron.variable} bg-[#050505] text-white antialiased`}>
+      <body className={`${orbitron.variable} text-white antialiased`}>
         {children}
       </body>
     </html>

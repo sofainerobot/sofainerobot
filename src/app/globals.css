@@ -3,7 +3,6 @@
 @tailwind utilities;
 
 body {
-  background-color: #050505;
   color: white;
 }
 
@@ -49,4 +48,19 @@ body {
 
 .animate-float {
   animation: float 4s ease-in-out infinite;
+}
+
+/* macOS terminal blinking cursor */
+@keyframes blink-cursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink-cursor 1s steps(1) infinite;
 }

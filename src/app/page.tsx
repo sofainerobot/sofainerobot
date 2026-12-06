@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Globe, Heart, Share, Copy, ChevronDown } from 'lucide-react';
+import { Globe, Heart, Share, Copy, ChevronDown, Lock, Shield, Zap, Clock } from 'lucide-react';
 import Image from 'next/image'; // استيراد مكون الصورة المحسن
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import VisitorTracker from '@/components/VisitorTracker';
 import Contact from '@/components/Contact';
@@ -183,6 +183,198 @@ const translations = {
   }
 };
 
+/* ------------------------------------------------------------------ */
+/* Feature 1: Subtle Matrix Animated Background                       */
+/* Lightweight HTML5 Canvas falling binary code (cyan/blue), z-index: -1 */
+/* Performance-optimized: rAF, visibility-aware, mobile font sizing   */
+/* ------------------------------------------------------------------ */
+function MatrixBackground() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rafRef = useRef<ReturnType<typeof requestAnimationFrame> | null>(null);
+  const activeRef = useRef(true);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return undefined;
+
+    const isMobile = window.innerWidth < 768;
+    const fontSize = isMobile ? 11 : 15;
+    const minSpeed = isMobile ? 1 : 1.5;
+    const maxSpeed = isMobile ? 2.2 : 3.2;
+
+    let width = 0;
+    let height = 0;
+    let columns: number[] = [];
+    let speeds: number[] = [];
+
+    const resize = () => {
+      const parent = canvas.parentElement;
+      width = canvas.width = parent?.clientWidth ?? window.innerWidth;
+      height = canvas.height = parent?.clientHeight ?? window.innerHeight;
+      const colCount = Math.max(1, Math.ceil(width / fontSize));
+      columns = Array.from({ length: colCount }, () => Math.random() * (height / fontSize));
+      speeds = Array.from({ length: colCount }, () => minSpeed + Math.random() * (maxSpeed - minSpeed));
+    };
+
+    const binary = '01';
+    const draw = () => {
+      if (!activeRef.current) {
+        rafRef.current = requestAnimationFrame(draw);
+        return;
+      }
+      // Faint clear so characters leave a short trail without heavy redraws.
+      ctx.fillStyle = 'rgba(5, 5, 5, 0.22)';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.font = `bold ${fontSize}px monospace`;
+      for (let i = 0; i < columns.length; i++) {
+        const char = binary[Math.floor(Math.random() * binary.length)];
+        const x = i * fontSize;
+        const y = columns[i] * fontSize;
+        const isHead = y > height * 0.82;
+        ctx.fillStyle = isHead ? '#22d3ee' : 'rgba(34, 211, 238, 0.32)';
+        ctx.fillText(char, x, y);
+        columns[i] += speeds[i];
+        if (columns[i] * fontSize > height && Math.random() > 0.985) columns[i] = 0;
+      }
+      rafRef.current = requestAnimationFrame(draw);
+    };
+
+    const onVisibilityChange = () => {
+      activeRef.current = !document.hidden;
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    rafRef.current = requestAnimationFrame(draw);
+
+    return () => {
+      window.removeEventListener('resize', resize);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="fixed inset-0 w-full h-full z-[-1] pointer-events-none select-none"
+      aria-hidden="true"
+    />
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Feature 3: Mock Telegram Chat Simulator                            */
+/* ------------------------------------------------------------------ */
+function TelegramChatSimulator() {
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setStep(1), 700); // user message
+    const t2 = setTimeout(() => setStep(2), 2600); // typing indicator
+    const t3 = setTimeout(() => setStep(3), 4800); // bot response
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
+  }, []);
+
+  return (
+    <section className="w-full max-w-md mx-auto mb-12 px-4">
+      <motion.div
+        initial={{ opacity: 0, y: 15 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 15 }}
+        transition={{ duration: 0.5 }}
+        className="relative w-full max-w-xs mx-auto"
+      >
+        {/* Phone screen */}
+        <div className="bg-[#0a0a0a]/75 backdrop-blur-md border border-white/10 rounded-[2rem] p-4 shadow-2xl max-h-[620px] overflow-hidden flex flex-col">
+          <div className="flex items-center justify-between px-3 py-1.5 text-[10px] text-gray-400 mb-3">
+            <div className="flex gap-1.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
+              <div className="w-1.5 h-1.5 rounded-full bg-yellow-500" />
+              <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
+            </div>
+            <span className="mx-auto font-mono text-xs">Sofaine Robot</span>
+            <div className="w-6" />
+          </div>
+          <div className="flex-1 overflow-y-auto pr-2 pb-1">
+            <div className="flex flex-col gap-3 p-3">
+              <AnimatePresence mode="wait">
+                {step >= 1 && (
+                  <motion.div
+                    key="user"
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 50 }}
+                    transition={{ duration: 0.4, ease: 'easeOut' }}
+                    className="flex justify-end"
+                  >
+                    <div className="bg-cyan-500/20 border border-cyan-500/30 rounded-2xl rounded-tr-none px-3 py-2.5 text-cyan-100 text-xs max-w-[82%] shadow-sm">
+                      Find vulnerabilities in this code
+                    </div>
+                    <div className="text-[10px] text-gray-500 text-right mt-1">You • now</div>
+                  </motion.div>
+                )}
+                {step === 2 && (
+                  <motion.div
+                    key="typing"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.3 }}
+                    className="flex items-start gap-2 px-3 py-1"
+                  >
+                    <span className="text-[10px] text-gray-500 self-end">Sofaine Robot</span>
+                    <div className="flex gap-1">
+                      {[0, 1, 2].map((i) => (
+                        <motion.div
+                          key={i}
+                          className="w-1.5 h-1.5 rounded-full bg-gray-500"
+                          animate={{ scale: [1, 1.35, 1] }}
+                          transition={{
+                            duration: 0.75,
+                            repeat: Infinity,
+                            repeatType: 'loop',
+                            delay: i * 0.18,
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+                {step >= 3 && (
+                  <motion.div
+                    key="bot"
+                    initial={{ opacity: 0, x: -30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -50 }}
+                    transition={{ duration: 0.45, ease: 'easeOut' }}
+                    className="flex justify-start"
+                  >
+                    <div className="bg-white/5 border border-white/10 rounded-2xl rounded-tl-none px-3 py-2.5 text-gray-200 text-xs max-w-[82%] shadow-sm">
+                      Scanning... 3 Zero-Days found
+                    </div>
+                    <div className="text-[10px] text-gray-600 mt-1">Sofaine Robot • now</div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+          <div className="px-3 pb-2 text-[10px] text-gray-600 text-center">
+            Encrypted end-to-end &bull; Demo simulation
+          </div>
+        </div>
+      </motion.div>
+    </section>
+  );
+}
+
 export default function Page() {
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [lang, setLang] = useState<'en' | 'fr' | 'ar'>('en');
@@ -258,7 +450,9 @@ export default function Page() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col items-center relative bg-[#050505] overflow-x-hidden">
+    <main className="min-h-screen flex flex-col items-center relative overflow-x-hidden z-0">
+      {/* Feature 1: full-screen matrix canvas behind everything */}
+      <MatrixBackground />
       
       <VisitorTracker />
       <ScrollToTop />
@@ -319,6 +513,22 @@ export default function Page() {
           <a href="https://t.me/sofainerobot" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center">
             <img src="/open-bot.png" alt="Open Bot" loading="eager" fetchPriority="high" className="w-64 md:w-72 h-auto mx-auto" />
           </a>
+          {/* Feature 2: Security Trust Badges */}
+          <div className="flex flex-wrap gap-2 justify-center">
+            {[
+              { icon: <Lock className="w-3 h-3" />, label: 'SSL Secured' },
+              { icon: <Shield className="w-3 h-3" />, label: 'Zero-Trust' },
+              { icon: <Zap className="w-3 h-3" />, label: 'Next.js 16' },
+              { icon: <Clock className="w-3 h-3" />, label: 'Rate-Limited' },
+            ].map((badge) => (
+              <span
+                key={badge.label}
+                className="text-xs bg-white/5 border border-white/10 px-3 py-1 rounded-full flex items-center gap-1.5 text-cyan-300/90 backdrop-blur-sm"
+              >
+                {badge.icon} {badge.label}
+              </span>
+            ))}
+          </div>
           <button
             onClick={handleCopyUsername}
             className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 border border-white/20 rounded-full text-xs font-semibold text-white hover:bg-white/20 transition-all active:scale-95"
@@ -381,6 +591,22 @@ export default function Page() {
           </div>
         </motion.div>
 
+        {/* Feature 4: macOS Style Terminal Block */}
+        <div className="w-full max-w-lg mt-12 mb-10">
+          <div className="bg-[#1a1a1a] border border-white/10 rounded-2xl shadow-2xl overflow-hidden">
+            <div className="flex items-center gap-2 px-4 py-3 bg-[#252525] border-b border-white/10">
+              <div className="w-3 h-3 rounded-full bg-red-500" />
+              <div className="w-3 h-3 rounded-full bg-yellow-500" />
+              <div className="w-3 h-3 rounded-full bg-green-500" />
+            </div>
+            <div className="p-6 bg-black/60 text-green-400 font-mono text-sm leading-relaxed">
+              <div>&gt; npm install sofaine-robot</div>
+              <div>&gt; Initializing secure connection...</div>
+              <div>&gt; Status: ONLINE.<span className="animate-blink">_</span></div>
+            </div>
+          </div>
+        </div>
+
         {/* FAQ Section */}
         <section className="w-full max-w-2xl mt-16 mb-12 px-4">
           <div className="relative bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-1 shadow-[0_0_40px_rgba(0,0,0,0.6)] overflow-hidden group">
@@ -419,6 +645,9 @@ export default function Page() {
             {t.faqHaveMore}
           </p>
         </section>
+
+        {/* Feature 3: Mock Telegram Chat Simulator */}
+        <TelegramChatSimulator />
 
         {/* Contact Section */}
         <Contact t={t} />
