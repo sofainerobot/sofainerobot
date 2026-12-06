@@ -11,7 +11,21 @@ interface ContactFormValues {
   message: string;
 }
 
-export default function Contact() {
+interface ContactProps {
+  t: {
+    contactTitle: string;
+    contactSubtitle: string;
+    contactName: string;
+    contactEmail: string;
+    contactMessage: string;
+    contactNamePlaceholder: string;
+    contactEmailPlaceholder: string;
+    contactMessagePlaceholder: string;
+    contactSend: string;
+  };
+}
+
+export default function Contact({ t }: ContactProps) {
   const [form, setForm] = useState<ContactFormValues>({
     name: '',
     email: '',
@@ -82,10 +96,10 @@ export default function Contact() {
             <Mail className="w-5 h-5 text-white" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-widest font-[family-name:var(--font-orbitron)] uppercase">
-            Contact Me
+            {t.contactTitle}
           </h2>
           <p className="text-gray-400 text-sm max-w-xs mx-auto">
-            Have a question or a collaboration idea? Drop me a message.
+            {t.contactSubtitle}
           </p>
         </div>
 
@@ -94,7 +108,7 @@ export default function Contact() {
           <div className="flex flex-col gap-2">
             <label className="flex items-center gap-2 text-sm font-medium text-gray-300">
               <User className="w-4 h-4 text-purple-400" />
-              <span className="text-white">Full Name</span>
+              <span className="text-white">{t.contactName}</span>
             </label>
             <input
               name="name"
@@ -102,7 +116,7 @@ export default function Contact() {
               type="text"
               value={form.name}
               onChange={handleChange}
-              placeholder="e.g. John Doe"
+              placeholder={t.contactNamePlaceholder}
               required
               minLength={2}
               maxLength={100}
@@ -115,7 +129,7 @@ export default function Contact() {
           <div className="flex flex-col gap-2">
             <label className="flex items-center gap-2 text-sm font-medium text-gray-300">
               <Mail className="w-4 h-4 text-cyan-400" />
-              <span className="text-white">Email Address</span>
+              <span className="text-white">{t.contactEmail}</span>
             </label>
             <input
               name="email"
@@ -123,7 +137,7 @@ export default function Contact() {
               type="email"
               value={form.email}
               onChange={handleChange}
-              placeholder="e.g. you@example.com"
+              placeholder={t.contactEmailPlaceholder}
               required
               autoComplete="email"
               className="w-full px-4 py-3 bg-[#0a0a0a]/60 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
@@ -134,14 +148,14 @@ export default function Contact() {
           <div className="flex flex-col gap-2">
             <label className="flex items-center gap-2 text-sm font-medium text-gray-300">
               <Send className="w-4 h-4 text-pink-400" />
-              <span className="text-white">Message</span>
+              <span className="text-white">{t.contactMessage}</span>
             </label>
             <textarea
               name="message"
               id="message"
               value={form.message}
               onChange={handleChange}
-              placeholder="Tell me what's on your mind..."
+              placeholder={t.contactMessagePlaceholder}
               required
               minLength={10}
               maxLength={MESSAGE_MAX_LENGTH}
@@ -196,7 +210,7 @@ export default function Contact() {
             ) : (
               <>
                 <Send className="w-4 h-4 group-hover/button:translate-y-[-2px] transition-transform" />
-                Send Message
+                {t.contactSend}
               </>
             )}
           </button>

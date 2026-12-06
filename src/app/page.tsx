@@ -21,6 +21,15 @@ const translations = {
     shareBtn: 'Share Website',
     supportBtn: 'Join Support Channel',
     supportProjectBtn: 'Support the Project',
+    contactTitle: 'CONTACT ME',
+    contactSubtitle: "Have a question or a collaboration idea? Drop me a message",
+    contactName: 'Full Name',
+    contactEmail: 'Email Address',
+    contactMessage: 'Message',
+    contactNamePlaceholder: 'e.g. John Doe',
+    contactEmailPlaceholder: 'e.g. you@example.com',
+    contactMessagePlaceholder: "Tell me what's on your mind...",
+    contactSend: 'Send Message',
     copyLinkAlert: 'Link copied to clipboard: https://sofainerobot.vercel.app',
     copyLinkPrompt: 'Copy this link: https://sofainerobot.vercel.app',
     faqTitle: 'Frequently Asked Questions',
@@ -69,6 +78,15 @@ const translations = {
     shareBtn: 'Partager le site web',
     supportBtn: 'Rejoindre le canal de support',
     supportProjectBtn: 'Soutenir le projet',
+    contactTitle: 'CONTACTEZ-MOI',
+    contactSubtitle: 'Vous avez une question ou une idée de collaboration ? Envoyez-moi un message',
+    contactName: 'Nom complet',
+    contactEmail: 'Adresse e-mail',
+    contactMessage: 'Message',
+    contactNamePlaceholder: 'ex. Jean Dupont',
+    contactEmailPlaceholder: 'ex. vous@example.com',
+    contactMessagePlaceholder: "Dites-moi ce que vous avez en tête...",
+    contactSend: 'Envoyer le message',
     copyLinkAlert: 'Lien copié dans le presse-papiers : https://sofainerobot.vercel.app',
     copyLinkPrompt: 'Copiez ce lien : https://sofainerobot.vercel.app',
     faqTitle: 'Foire aux questions',
@@ -117,6 +135,15 @@ const translations = {
     shareBtn: 'مشاركة الموقع الإلكتروني',
     supportBtn: 'انضم إلى قناة الدعم',
     supportProjectBtn: 'دعم المشروع',
+    contactTitle: 'تواصل معي',
+    contactSubtitle: 'لديك سؤال أو فكرة تعاون؟ أرسل لي رسالة',
+    contactName: 'الاسم الكامل',
+    contactEmail: 'البريد الإلكتروني',
+    contactMessage: 'الرسالة',
+    contactNamePlaceholder: 'مثال: جون دو',
+    contactEmailPlaceholder: 'مثال: أنت@مثال.com',
+    contactMessagePlaceholder: 'أخبرني بما يدور في ذهنك...',
+    contactSend: 'إرسال الرسالة',
     copyLinkAlert: 'تم نسخ الرابط إلى الحافظة: https://sofainerobot.vercel.app',
     copyLinkPrompt: 'انسخ هذا الرابط: https://sofainerobot.vercel.app',
     faqTitle: 'الأسئلة الشائعة',
@@ -394,7 +421,7 @@ export default function Page() {
         </section>
 
         {/* Contact Section */}
-        <Contact />
+        <Contact t={t} />
 
         {/* Join Support Channel */}
         <a
