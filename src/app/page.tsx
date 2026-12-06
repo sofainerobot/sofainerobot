@@ -1,9 +1,14 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { Globe } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Globe, Heart, Share, Copy } from 'lucide-react';
 import Image from 'next/image'; // استيراد مكون الصورة المحسن
+import { motion } from 'framer-motion';
+import { useInView } from 'framer-motion';
 import VisitorTracker from '@/components/VisitorTracker';
+import FAQ from '@/components/FAQ';
+import Contact from '@/components/Contact';
+import ScrollToTop from '@/components/ScrollToTop';
 
 const translations = {
   en: {
@@ -60,10 +65,68 @@ export default function Page() {
     setIsLangOpen(false);
   };
 
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyUsername = async () => {
+    try {
+      await navigator.clipboard.writeText('@sofainerobot');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy username:', err);
+    }
+  };
+
+  /* Scroll-reveal refs & hooks (framer-motion useInView) */
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleVisible = useInView(titleRef, { once: true, amount: 0.2 });
+
+  const openBotRef = useRef<HTMLDivElement>(null);
+  const openBotVisible = useInView(openBotRef, { once: true, amount: 0.2 });
+
+  const featuresRef = useRef<HTMLDivElement>(null);
+  const featuresVisible = useInView(featuresRef, { once: true, amount: 0.2 });
+
+  const reveal = (visible: boolean, y: number) => ({
+    initial: { opacity: 0, y },
+    animate: visible ? { opacity: 1, y: 0 } : { opacity: 0, y },
+    transition: { duration: 0.6, ease: 'easeOut' as const },
+  });
+
+  const handleShare = async () => {
+    const shareData = {
+      title: 'Sofaine Robot',
+      text: 'Check out Sofaine Robot — your ultimate gateway to elite cybersecurity, next-gen AI, and the hidden web.',
+      url: 'https://sofainerobot.vercel.app',
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (error) {
+        // User cancelled the share or an error occurred; fall back to clipboard.
+        await fallbackCopy();
+      }
+    } else {
+      await fallbackCopy();
+    }
+  };
+
+  const fallbackCopy = async () => {
+    try {
+      await navigator.clipboard.writeText('https://sofainerobot.vercel.app');
+      alert('Link copied to clipboard: https://sofainerobot.vercel.app');
+    } catch (err) {
+      // Last resort: show the URL in a prompt so the user can copy it manually.
+      window.prompt('Copy this link:', 'https://sofainerobot.vercel.app');
+    }
+  };
+
   return (
     <main className="min-h-screen flex flex-col items-center relative bg-[#050505] overflow-x-hidden">
       
       <VisitorTracker />
+      <ScrollToTop />
       <header className="w-full flex items-center justify-between px-6 py-6 max-w-4xl mx-auto z-50 relative">
         <div className="flex items-center gap-5 md:gap-6">
           <div className="relative">
@@ -103,16 +166,32 @@ export default function Page() {
           />
         </div>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl mb-12 text-center uppercase animated-gradient-text faint-glow font-[family-name:var(--font-orbitron)] whitespace-nowrap">
+        <motion.h1
+          ref={titleRef}
+          {...reveal(titleVisible, 30)}
+          className="text-3xl sm:text-4xl md:text-5xl mb-12 text-center uppercase animated-gradient-text faint-glow font-[family-name:var(--font-orbitron)] whitespace-nowrap"
+        >
           {t.mainTitle}
-        </h1>
+        </motion.h1>
         <p className="text-sm text-gray-400 text-center mb-8">{t.subtitle}</p>
 
-        <div className="text-center mb-6">
+        <motion.div
+          ref={openBotRef}
+          {...reveal(openBotVisible, 30)}
+          transition={{ delay: 0.1 }}
+          className="text-center mb-6 flex flex-col items-center gap-3"
+        >
           <a href="https://t.me/sofainerobot" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center">
             <img src="/open-bot.png" alt="Open Bot" loading="eager" fetchPriority="high" className="w-64 md:w-72 h-auto mx-auto" />
           </a>
-        </div>
+          <button
+            onClick={handleCopyUsername}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-white/10 border border-white/20 rounded-full text-xs font-semibold text-white hover:bg-white/20 transition-all active:scale-95"
+          >
+            <Copy className="w-3 h-3" />
+            {copied ? 'Copied! ✅' : 'Copy @sofainerobot'}
+          </button>
+        </motion.div>
 
         <div className="flex flex-wrap justify-center gap-5 max-w-lg mt-4 mb-12">
           <a href="https://www.instagram.com/w6to_?fqnt=YWUzcXJvZjRkNmRs" target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 rounded-full hover:bg-pink-500/20 hover:text-pink-400 transition-all border border-white/10">
@@ -135,7 +214,21 @@ export default function Page() {
           </a>
         </div>
 
-        <div className="w-full max-w-lg bg-[#0a0a0a]/90 border border-white/10 rounded-2xl p-6 text-left shadow-lg" dir={t.dir}>
+        {/* Share Website */}
+        <button
+          onClick={handleShare}
+          className="w-full max-w-lg inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full text-white font-semibold text-sm shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:from-purple-600 hover:to-pink-600 transition-all"
+        >
+          <Share className="w-4 h-4" />
+          Share Website
+        </button>
+
+        <motion.div
+          ref={featuresRef}
+          {...reveal(featuresVisible, 40)}
+          transition={{ delay: 0.2 }}
+          className="w-full max-w-lg bg-[#0a0a0a]/90 border border-white/10 rounded-2xl p-6 text-left shadow-lg" dir={t.dir}
+        >
           <h2 className="text-xl font-bold text-white mb-6 text-center">{t.offerTitle}</h2>
           <div className="flex flex-col gap-5 text-gray-300 text-sm">
             <div className="flex items-start gap-4">
@@ -151,6 +244,50 @@ export default function Page() {
               <div><strong className="text-white block mb-1">{t.features[2].title}</strong><p>{t.features[2].desc}</p></div>
             </div>
           </div>
+        </motion.div>
+
+        {/* FAQ Section */}
+        <FAQ />
+
+        {/* Contact Section */}
+        <Contact />
+
+        {/* Join Support Channel */}
+        <a
+          href="https://t.me/sofaineroboot"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-12 mb-8 inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full text-white font-bold text-sm shadow-[0_0_25px_rgba(6,182,212,0.5)] hover:scale-105 hover:shadow-[0_0_35px_rgba(6,182,212,0.7)] transition-all"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M5.275 1.84A7.98 7.98 0 0 0 1.195 8.597c0 2.844 1.584 5.325 3.998 6.773l-.065.183c-.376 1.055-.442 1.794-.225 2.273q.185.412.75.412h.002l.001-.001.07-.001c.418 0 .743-.301.831-.75l.218-1.057c.092-.446.797-.542 1.221-.221l.413.314q.295.213.724.212.757 0 1.29-.585c.44-.482.487-.84.158-1.43l-.183-.326c-.26-.464-.22-.744.074-1.056l.57-.607c.326-.346.716-.28 1.168-.127l.44.146c.396.133.681.418.816.816l.107.312c.098.291.407.825.407.825q.197.579 1.13.432c.685-.112.83-.236 1.083-.332l.294-.111c.45-.169.878-.082 1.178.07l.47.24c.482.253.729.764.523 1.227l-.183.41c-.158.358-.236.636-.17.838l.053.158c.186.602.243.884-.041 1.118l-.44.365c-.535.443-.837.564-1.219.412l-.47-.186c-.393-.155-.75-.524-.98-1.025l-.182-.395c-.186-.402-.13-.756.148-1.062l.545-.604c.399-.443.583-.647.347-1.042l-.084-.146c-.205-.345-.31-.536-.293-.693l.009-.08c.02-.142.034-.268.034-.382q0-.121-.009-.236l-.007-.076c-.013-.146-.04-.299-.088-.461l-.053-.184c-.11-.377-.212-.75-.134-1.05l.012-.047c.032-.204.08-.406.167-.614l.084-.203c.117-.287.12-.384.021-.594l-.027-.058c-.088-.186-.307-.547-.604-.816l-.156-.142c-.388-.346-.621-.397-1.099-.321l-.36.058c-.658.104-1.292.491-1.696 1.248l-.11.206c-.249.466-.152.699-.066.83l.016.024c.256.398.099.776-.036.987l-.212.33c-.358.556-.368.95-.013 1.36l.184.215c.292.334.441.511.384.772l-.027.128c-.047.219-.037.442.03.66l.049.154c.106.333.286.723.38.96l.034.084c.064.157.07.215.053.267l-.008.026c-.024.079-.059.186-.108.3l-.06.142c-.083.204-.126.23-.228.257l-.078.021c-.134.035-.188.019-.276-.038l-.13-.085c-.217-.14-.592-.567-.897-1.328l-.054-.134c-.12-.3-.204-.634-.217-1.002l-.003-.066c-.004-.071-.007-.138-.009-.205l-.001-.036c0-.105.006-.215.018-.325l.01-.089c.007-.087.017-.178.033-.272l.017-.095c.035-.193.06-.352.074-.483l.014-.136c.01-.125.011-.243.003-.357l-.002-.038c-.002-.03-.008-.066-.012-.099l-.004-.032c-.01-.092-.017-.188-.02-.286l-.001-.03c-.001-.035-.006-.073-.009-.109l-.004-.036c-.005-.056-.009-.113-.012-.17l-.002-.047c-.002-.04-.005-.08-.006-.12l-.001-.03c0-.016-.001-.033-.002-.05l-.001-.014c-.001-.012-.002-.023-.002-.035l-.001-.01c-.001-.009-.001-.018-.001-.027V8.597c0-2.091-.8-4.027-2.167-5.471C4.09 1.527 4.675 1.84 5.275 1.84z" />
+          </svg>
+          Join Support Channel
+        </a>
+
+        {/* Support the Project */}
+        <div className="mt-12 mb-8 flex flex-col items-center gap-3">
+          <a
+            href="#"
+            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full text-white font-semibold text-sm shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:from-purple-600 hover:to-pink-600 transition-all"
+          >
+            <Heart className="w-4 h-4" />
+            Support the Project
+          </a>
+          <Image
+            src="/sa-logo.png"
+            alt="SA"
+            width={100}
+            height={100}
+            priority
+            className="rounded-full object-contain ring-4 ring-cyan-500/30 shadow-[0_0_30px_rgba(168,85,247,0.3)]"
+          />
         </div>
 
       </div>

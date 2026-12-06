@@ -18,6 +18,7 @@ declare module "lucide-react" {
   export const Edit: React.FC<LucideProps>;
   export const Facebook: React.FC<LucideProps>;
   export const Globe: React.FC<LucideProps>;
+  export const Heart: React.FC<LucideProps>;
   export const Github: React.FC<LucideProps>;
   export const HelpCircle: React.FC<LucideProps>;
   export const Instagram: React.FC<LucideProps>;
@@ -29,9 +30,15 @@ declare module "lucide-react" {
   export const Plus: React.FC<LucideProps>;
   export const Save: React.FC<LucideProps>;
   export const Send: React.FC<LucideProps>;
+  export const Share: React.FC<LucideProps>;
   export const Settings: React.FC<LucideProps>;
   export const Shield: React.FC<LucideProps>;
   export const ShieldCheck: React.FC<LucideProps>;
+  export const ChevronUp: React.FC<LucideProps>;
+  export const Copy: React.FC<LucideProps>;
+  export const User: React.FC<LucideProps>;
+  export const AlertCircle: React.FC<LucideProps>;
+  export const CheckCircle: React.FC<LucideProps>;
   export const Music: React.FC<LucideProps>;
   export const Sparkles: React.FC<LucideProps>;
   export const Trash2: React.FC<LucideProps>;

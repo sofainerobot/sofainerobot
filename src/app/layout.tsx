@@ -1,8 +1,39 @@
 import { Orbitron } from 'next/font/google';
 import { headers } from 'next/headers';
+import { Metadata } from 'next';
 import './globals.css';
 
 const orbitron = Orbitron({ subsets: ['latin'], weight: '700', variable: '--font-orbitron' });
+
+export const metadata: Metadata = {
+  title: 'Sofaine Robot | Elite Cybersecurity & AI Bot',
+  description:
+    'Sofaine Robot is your ultimate gateway to elite cybersecurity, next-gen AI, and the hidden web. Unlock exclusive zero-day exploits, advanced AI models, and deep web resources — all in one Telegram bot.',
+  openGraph: {
+    title: 'Sofaine Robot | Elite Cybersecurity & AI Bot',
+    description:
+      'Sofaine Robot is your ultimate gateway to elite cybersecurity, next-gen AI, and the hidden web. Unlock exclusive zero-day exploits, advanced AI models, and deep web resources.',
+    type: 'website',
+    url: 'https://sofainerobot.vercel.app',
+    siteName: 'Sofaine Robot',
+    images: [
+      {
+        url: '/sa-logo.png',
+        width: 512,
+        height: 512,
+        alt: 'Sofaine Robot logo',
+        type: 'image/png',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Sofaine Robot | Elite Cybersecurity & AI Bot',
+    description:
+      'Sofaine Robot is your ultimate gateway to elite cybersecurity, next-gen AI, and the hidden web.',
+    images: ['/sa-logo.png'],
+  },
+};
 
 /**
  * Root Layout.
