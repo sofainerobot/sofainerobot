@@ -186,12 +186,14 @@ const translations = {
 /* ------------------------------------------------------------------ */
 /* Feature 1: Subtle Matrix Animated Background                       */
 /* Lightweight HTML5 Canvas falling binary code (cyan/blue), z-index: -1 */
-/* Performance-optimized: rAF, visibility-aware, mobile font sizing   */
+/* Performance-optimized: ~30fps cap, fewer columns on mobile,        */
+/* visibility-pause, lightweight trails — no battery drain.           */
 /* ------------------------------------------------------------------ */
 function MatrixBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafRef = useRef<ReturnType<typeof requestAnimationFrame> | null>(null);
   const activeRef = useRef(true);
+  const lastTimeRef = useRef(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -199,9 +201,12 @@ function MatrixBackground() {
     if (!canvas || !ctx) return undefined;
 
     const isMobile = window.innerWidth < 768;
-    const fontSize = isMobile ? 11 : 15;
-    const minSpeed = isMobile ? 1 : 1.5;
-    const maxSpeed = isMobile ? 2.2 : 3.2;
+    // Larger glyphs on mobile => fewer columns => less fillText work per frame.
+    const fontSize = isMobile ? 16 : 15;
+    const minSpeed = isMobile ? 0.8 : 1.5;
+    const maxSpeed = isMobile ? 1.6 : 3.0;
+    // Cap at ~30fps (33ms per frame) to save battery on low-end phones.
+    const frameInterval = 33;
 
     let width = 0;
     let height = 0;
@@ -218,31 +223,40 @@ function MatrixBackground() {
     };
 
     const binary = '01';
-    const draw = () => {
+    const draw = (timestamp = 0) => {
       if (!activeRef.current) {
         rafRef.current = requestAnimationFrame(draw);
         return;
       }
+      // Frame-rate cap: skip frames until enough time has elapsed.
+      if (timestamp - lastTimeRef.current < frameInterval) {
+        rafRef.current = requestAnimationFrame(draw);
+        return;
+      }
+      lastTimeRef.current = timestamp;
+
       // Faint clear so characters leave a short trail without heavy redraws.
-      ctx.fillStyle = 'rgba(5, 5, 5, 0.22)';
+      ctx.fillStyle = 'rgba(5, 5, 5, 0.28)';
       ctx.fillRect(0, 0, width, height);
 
       ctx.font = `bold ${fontSize}px monospace`;
+      ctx.textBaseline = 'middle';
       for (let i = 0; i < columns.length; i++) {
         const char = binary[Math.floor(Math.random() * binary.length)];
         const x = i * fontSize;
         const y = columns[i] * fontSize;
-        const isHead = y > height * 0.82;
-        ctx.fillStyle = isHead ? '#22d3ee' : 'rgba(34, 211, 238, 0.32)';
+        const isHead = y > height * 0.8;
+        ctx.fillStyle = isHead ? '#22d3ee' : 'rgba(34, 211, 238, 0.22)';
         ctx.fillText(char, x, y);
         columns[i] += speeds[i];
-        if (columns[i] * fontSize > height && Math.random() > 0.985) columns[i] = 0;
+        if (columns[i] * fontSize > height && Math.random() > 0.98) columns[i] = 0;
       }
       rafRef.current = requestAnimationFrame(draw);
     };
 
     const onVisibilityChange = () => {
       activeRef.current = !document.hidden;
+      if (activeRef.current) lastTimeRef.current = 0;
     };
 
     resize();
@@ -293,7 +307,7 @@ function TelegramChatSimulator() {
         className="relative w-full max-w-xs mx-auto"
       >
         {/* Phone screen */}
-        <div className="bg-[#0a0a0a]/75 backdrop-blur-md border border-white/10 rounded-[2rem] p-4 shadow-2xl max-h-[620px] overflow-hidden flex flex-col">
+        <div className="bg-[#0a0a0a]/75 backdrop-blur-md border border-white/10 rounded-[2rem] p-4 shadow-2xl max-h-[70vh] overflow-hidden flex flex-col">
           <div className="flex items-center justify-between px-3 py-1.5 text-[10px] text-gray-400 mb-3">
             <div className="flex gap-1.5">
               <div className="w-1.5 h-1.5 rounded-full bg-red-500" />
@@ -599,10 +613,10 @@ export default function Page() {
               <div className="w-3 h-3 rounded-full bg-yellow-500" />
               <div className="w-3 h-3 rounded-full bg-green-500" />
             </div>
-            <div className="p-6 bg-black/60 text-green-400 font-mono text-sm leading-relaxed">
-              <div>&gt; npm install sofaine-robot</div>
-              <div>&gt; Initializing secure connection...</div>
-              <div>&gt; Status: ONLINE.<span className="animate-blink">_</span></div>
+            <div className="p-6 bg-black/60 text-green-400 font-mono text-sm leading-relaxed overflow-x-auto">
+              <div className="whitespace-pre-wrap break-words">&gt; npm install sofaine-robot</div>
+              <div className="whitespace-pre-wrap break-words">&gt; Initializing secure connection...</div>
+              <div className="whitespace-pre-wrap break-words">&gt; Status: ONLINE.<span className="animate-blink">_</span></div>
             </div>
           </div>
         </div>
