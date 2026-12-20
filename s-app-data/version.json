@@ -1,10 +1,10 @@
 {
-  "versionCode": 12,
-  "versionName": "2.1",
+  "versionCode": 13,
+  "versionName": "2.2",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "630841d9430668d2f666a29ab6f5f0ace486899c624445373bbc0b1b3d93bd7d",
-  "notes": "مواقع تفتح داخل التطبيق، وتطبيقات تُحمَّل من داخله، و13 أداة وتطبيقًا جديدًا، ولوحة إدارة لتغيير الإصدارات والروابط وإرسال الإشعارات.",
-  "notesAr": "مواقع تفتح داخل التطبيق، وتطبيقات تُحمَّل من داخله، و13 أداة وتطبيقًا جديدًا، ولوحة إدارة لتغيير الإصدارات والروابط وإرسال الإشعارات.",
-  "notesEn": "Websites open inside the app, apps download from inside it, 13 new tools and apps, and admin controls for versions, links and notifications.",
-  "notesFr": "Les sites s'ouvrent dans l'application, les applications se téléchargent depuis l'application, 13 nouveaux outils et applications, et contrôles admin des versions, liens et notifications."
+  "sha256": "900b5017c1a155226c1e46aa186ec1916de0c44c5b54d820fddcba5b366ac052",
+  "notes": "اقتراح الأدوات يصل إلى بوت تيليجرام للمراجعة والقبول أو الرفض من الأدمن، ولا يُنشر قبل القبول.",
+  "notesAr": "اقتراح الأدوات يصل إلى بوت تيليجرام للمراجعة والقبول أو الرفض من الأدمن، ولا يُنشر قبل القبول.",
+  "notesEn": "Tool suggestions go to the Telegram bot for admin accept/reject review and are not published before approval.",
+  "notesFr": "Les propositions d'outils vont au bot Telegram pour approbation ou rejet par l'admin, sans publication avant approbation."
 }
