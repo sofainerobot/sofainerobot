@@ -1,10 +1,10 @@
 {
-  "versionCode": 17,
-  "versionName": "2.6",
+  "versionCode": 18,
+  "versionName": "2.7",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "4f039ad0e6909b5c1f84e0c015d7af67276f49459ccc665e19acbabbbdacc868",
-  "notes": "تفعيل تسجيل الدخول الحقيقي بـ Gmail وGitHub عبر Firebase، وتباعد مريح بين أيقونات الشريط العلوي.",
-  "notesAr": "تفعيل تسجيل الدخول الحقيقي بـ Gmail وGitHub عبر Firebase، وتباعد مريح بين أيقونات الشريط العلوي.",
-  "notesEn": "Real Gmail and GitHub sign-in via Firebase, comfortable toolbar icon spacing.",
-  "notesFr": "Connexion réelle Gmail et GitHub via Firebase, espacement confortable des icônes."
+  "sha256": "5505074eaf07ef397012a53003b5b7a6364c919451fc740b5ddc9ea1c7683977",
+  "notes": "دخول Google داخل التطبيق بنافذة اختيار الحساب دون خروج إلى المتصفح.",
+  "notesAr": "دخول Google داخل التطبيق بنافذة اختيار الحساب دون خروج إلى المتصفح.",
+  "notesEn": "Google sign-in inside the app with the account picker, no browser exit.",
+  "notesFr": "Connexion Google dans l'application, sans sortie vers le navigateur."
 }
