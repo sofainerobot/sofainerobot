@@ -1,10 +1,10 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6",
+  "versionCode": 8,
+  "versionName": "1.7",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "907d2883f53a521237358584104642182bbc30fd68ff4202aa8a7cdf385e3f09",
-  "notes": "إصلاح زر المتابعة عبر Gmail، وجدار الموزاييك المتحرك يملأ الشاشة كاملة دون فراغ أسود، وفحص شامل لكل الشاشات.",
-  "notesAr": "إصلاح زر المتابعة عبر Gmail، وجدار الموزاييك المتحرك يملأ الشاشة كاملة دون فراغ أسود، وفحص شامل لكل الشاشات.",
-  "notesEn": "Fixed the Continue with Gmail button, the moving mosaic wall now fills the full screen with no black void, and a full audit of every screen.",
-  "notesFr": "Correction du bouton Continuer avec Gmail, le mur mosaïque animé remplit tout l'écran sans vide noir, et audit complet de chaque écran."
+  "sha256": "17bba3b86c790812d5a356688f042a89a8fd62ed6f77ecf6d7488bd9149e6767",
+  "notes": "إصلاح جدار الموزاييك المتحرك ليملأ الشاشة كاملة دون فراغ أسود، وإصلاح تداخل شعار الأداة وشاراتها واسمها في البطاقات، وشعار واسم التطبيق في الشريط العلوي داخل الشاشة دون قص.",
+  "notesAr": "إصلاح جدار الموزاييك المتحرك ليملأ الشاشة كاملة دون فراغ أسود، وإصلاح تداخل شعار الأداة وشاراتها واسمها في البطاقات، وشعار واسم التطبيق في الشريط العلوي داخل الشاشة دون قص.",
+  "notesEn": "Fixed the moving mosaic wall to fill the full screen with no black void, fixed tool logo/badge/name overlap on cards, and the toolbar brand is fully inside the screen without clipping.",
+  "notesFr": "Correction du mur mosaïque animé qui remplit tout l'écran sans vide noir, du chevauchement logo/badges/nom sur les cartes, et de la marque dans la barre supérieure entièrement visible sans coupure."
 }
