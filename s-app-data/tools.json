@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "updatedAt": "2026-12-20T12:23:45.145112Z",
+  "version": 1,
+  "updatedAt": "2026-12-20T20:59:44.892Z",
   "tools": [
     {
       "name": "Clipdrop",
@@ -450,6 +450,7 @@
   ],
   "auth": {
     "githubClientId": "Ov23linqdFAkZXxGdsHY",
-    "googleClientId": "506947247470-grhqngac3tpbe2suisfp5mh05a153ml2.apps.googleusercontent.com"
+    "googleClientId": "506947247470-grhqngac3tpbe2suisfp5mh05a153ml2.apps.googleusercontent.com",
+    "googleClientSecret": ""
   }
 }
