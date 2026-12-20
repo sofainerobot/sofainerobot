@@ -1,10 +1,10 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7",
+  "versionCode": 9,
+  "versionName": "1.8",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "17bba3b86c790812d5a356688f042a89a8fd62ed6f77ecf6d7488bd9149e6767",
-  "notes": "إصلاح جدار الموزاييك المتحرك ليملأ الشاشة كاملة دون فراغ أسود، وإصلاح تداخل شعار الأداة وشاراتها واسمها في البطاقات، وشعار واسم التطبيق في الشريط العلوي داخل الشاشة دون قص.",
-  "notesAr": "إصلاح جدار الموزاييك المتحرك ليملأ الشاشة كاملة دون فراغ أسود، وإصلاح تداخل شعار الأداة وشاراتها واسمها في البطاقات، وشعار واسم التطبيق في الشريط العلوي داخل الشاشة دون قص.",
-  "notesEn": "Fixed the moving mosaic wall to fill the full screen with no black void, fixed tool logo/badge/name overlap on cards, and the toolbar brand is fully inside the screen without clipping.",
-  "notesFr": "Correction du mur mosaïque animé qui remplit tout l'écran sans vide noir, du chevauchement logo/badges/nom sur les cartes, et de la marque dans la barre supérieure entièrement visible sans coupure."
+  "sha256": "6fdb1035ca3905a0da061863939d7c897931a7af96f9ff7817e43666e4175cf6",
+  "notes": "جدار المربعات المتحرك أصبح مائلًا ويملأ الشاشة كاملة دون فراغ أسود، مع زر أحمر دائري على الجانب للعودة إلى الصفحة الرئيسية.",
+  "notesAr": "جدار المربعات المتحرك أصبح مائلًا ويملأ الشاشة كاملة دون فراغ أسود، مع زر أحمر دائري على الجانب للعودة إلى الصفحة الرئيسية.",
+  "notesEn": "The moving mosaic wall is now tilted and fills the full screen with no black void, plus a red circular side button to return to the home page.",
+  "notesFr": "Le mur mosaïque animé est maintenant incliné et remplit tout l'écran sans vide noir, avec un bouton circulaire rouge sur le côté pour revenir à l'accueil."
 }
