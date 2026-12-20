@@ -1,10 +1,10 @@
 {
-  "versionCode": 5,
-  "versionName": "1.4",
+  "versionCode": 6,
+  "versionName": "1.5",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "cb02b54fdff7d54417278cdbed4da6584d67a77468814b42cd22141757ee3e46",
-  "notes": "إصلاح شامل لمطابقة الموقع: ألوان نتفليكس الأسود والأحمر افتراضيًا، زر بحث جديد مثل الموقع، عنوان كامل بلا تقطع، إزالة التكرار، وبطاقات متناسقة دون لاق.",
-  "notesAr": "إصلاح شامل لمطابقة الموقع: ألوان نتفليكس الأسود والأحمر افتراضيًا، زر بحث جديد مثل الموقع، عنوان كامل بلا تقطع، إزالة التكرار، وبطاقات متناسقة دون لاق.",
-  "notesEn": "Full website-parity fix: Netflix black/red by default, new search button like the website, full untruncated title, no duplicated hero, consistent cards, no lag.",
-  "notesFr": "Correction complète d'alignement avec le site : noir/rouge Netflix par défaut, nouveau bouton de recherche comme le site, titre complet, aucun doublon, cartes cohérentes, sans lenteur."
+  "sha256": "f65c020278c0afb9c7e2242ac02630d0c84fb8c4f184f33bfb301028040d10db",
+  "notes": "إصلاح شامل: إزالة السواد من الجوانب وملء الشاشة كاملة، الشاشة المتحركة الكبيرة مكتملة، النصوص بلا تقطع، وأيقونات قائمة نظيفة مثل الموقع دون إيموجيات.",
+  "notesAr": "إصلاح شامل: إزالة السواد من الجوانب وملء الشاشة كاملة، الشاشة المتحركة الكبيرة مكتملة، النصوص بلا تقطع، وأيقونات قائمة نظيفة مثل الموقع دون إيموجيات.",
+  "notesEn": "Full fix: no black side bars, edge-to-edge layout, complete moving hero screen, no clipped text, clean website-style menu icons without emojis.",
+  "notesFr": "Correction complète : plus de bandes noires latérales, plein écran bord à bord, grand écran animé complet, aucun texte coupé, icônes de menu propres comme le site, sans emojis."
 }
