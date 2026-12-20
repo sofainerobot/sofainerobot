@@ -1,10 +1,10 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5",
+  "versionCode": 7,
+  "versionName": "1.6",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "f65c020278c0afb9c7e2242ac02630d0c84fb8c4f184f33bfb301028040d10db",
-  "notes": "إصلاح شامل: إزالة السواد من الجوانب وملء الشاشة كاملة، الشاشة المتحركة الكبيرة مكتملة، النصوص بلا تقطع، وأيقونات قائمة نظيفة مثل الموقع دون إيموجيات.",
-  "notesAr": "إصلاح شامل: إزالة السواد من الجوانب وملء الشاشة كاملة، الشاشة المتحركة الكبيرة مكتملة، النصوص بلا تقطع، وأيقونات قائمة نظيفة مثل الموقع دون إيموجيات.",
-  "notesEn": "Full fix: no black side bars, edge-to-edge layout, complete moving hero screen, no clipped text, clean website-style menu icons without emojis.",
-  "notesFr": "Correction complète : plus de bandes noires latérales, plein écran bord à bord, grand écran animé complet, aucun texte coupé, icônes de menu propres comme le site, sans emojis."
+  "sha256": "907d2883f53a521237358584104642182bbc30fd68ff4202aa8a7cdf385e3f09",
+  "notes": "إصلاح زر المتابعة عبر Gmail، وجدار الموزاييك المتحرك يملأ الشاشة كاملة دون فراغ أسود، وفحص شامل لكل الشاشات.",
+  "notesAr": "إصلاح زر المتابعة عبر Gmail، وجدار الموزاييك المتحرك يملأ الشاشة كاملة دون فراغ أسود، وفحص شامل لكل الشاشات.",
+  "notesEn": "Fixed the Continue with Gmail button, the moving mosaic wall now fills the full screen with no black void, and a full audit of every screen.",
+  "notesFr": "Correction du bouton Continuer avec Gmail, le mur mosaïque animé remplit tout l'écran sans vide noir, et audit complet de chaque écran."
 }
