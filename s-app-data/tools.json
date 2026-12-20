@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T02:11:37.612Z",
+  "updatedAt": "2026-12-20T12:23:45.145112Z",
   "tools": [
     {
       "name": "Clipdrop",
@@ -447,5 +447,9 @@
       "descriptionAr": "حمّل نموذج ذكاء اصطناعي مرة واحدة فيعمل على هاتفك دون إنترنت ودون حساب، من بين أكثر من ألف نموذج مفتوح. التحميل من Google Play.",
       "tagsAr": "ذكاء اصطناعي دون انترنت نماذج محادثة تطبيق"
     }
-  ]
+  ],
+  "auth": {
+    "githubClientId": "Ov23linqdFAkZXxGdsHY",
+    "googleClientId": "506947247470-grhqngac3tpbe2suisfp5mh05a153ml2.apps.googleusercontent.com"
+  }
 }

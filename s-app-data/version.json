@@ -1,10 +1,10 @@
 {
-  "versionCode": 16,
-  "versionName": "2.5",
+  "versionCode": 17,
+  "versionName": "2.6",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "9ec90f43016c1c17442c3edd8ada11eb1a1c8e0ae8b38dde35231bec2735e4ba",
-  "notes": "إصلاح قصّ عنوان الشريط العلوي وشعاره، والرسالة الحمراء تختفي وحدها بعد 3 ثوانٍ أو بالضغط عليها.",
-  "notesAr": "إصلاح قصّ عنوان الشريط العلوي وشعاره، والرسالة الحمراء تختفي وحدها بعد 3 ثوانٍ أو بالضغط عليها.",
-  "notesEn": "Toolbar logo and title no longer clipped; red toast auto-hides after 3 seconds or on tap.",
-  "notesFr": "Logo et titre de la barre supérieure non coupés ; message rouge masqué après 3 secondes ou au toucher."
+  "sha256": "4f039ad0e6909b5c1f84e0c015d7af67276f49459ccc665e19acbabbbdacc868",
+  "notes": "تفعيل تسجيل الدخول الحقيقي بـ Gmail وGitHub عبر Firebase، وتباعد مريح بين أيقونات الشريط العلوي.",
+  "notesAr": "تفعيل تسجيل الدخول الحقيقي بـ Gmail وGitHub عبر Firebase، وتباعد مريح بين أيقونات الشريط العلوي.",
+  "notesEn": "Real Gmail and GitHub sign-in via Firebase, comfortable toolbar icon spacing.",
+  "notesFr": "Connexion réelle Gmail et GitHub via Firebase, espacement confortable des icônes."
 }
