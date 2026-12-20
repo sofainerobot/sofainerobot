@@ -1,10 +1,10 @@
 {
-  "versionCode": 4,
-  "versionName": "1.3",
+  "versionCode": 5,
+  "versionName": "1.4",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "34dc61a17411860cabc907f0ddd9d447628a0a9155b6d20d40975d5c0519d7b3",
-  "notes": "تحديث داخل التطبيق دون حذف النسخة القديمة، إشعارات الأدوات الجديدة، بحث صوتي، مقارنة، تقييم، الأكثر استعمالًا، حفظ دون اتصال، مشاركة، توفير البيانات، وسرعة دون لاق.",
-  "notesAr": "تحديث داخل التطبيق دون حذف النسخة القديمة، إشعارات الأدوات الجديدة، بحث صوتي، مقارنة، تقييم، الأكثر استعمالًا، حفظ دون اتصال، مشاركة، توفير البيانات، وسرعة دون لاق.",
-  "notesEn": "In-app update without deleting the old version, new-tool notifications, voice search, compare, ratings, most used, offline save, share, data saver, and no-lag speed.",
-  "notesFr": "Mise à jour dans l'application sans supprimer l'ancienne version, notifications, recherche vocale, comparaison, notes, plus utilisés, hors ligne, partage, économiseur de données et fluidité."
+  "sha256": "cb02b54fdff7d54417278cdbed4da6584d67a77468814b42cd22141757ee3e46",
+  "notes": "إصلاح شامل لمطابقة الموقع: ألوان نتفليكس الأسود والأحمر افتراضيًا، زر بحث جديد مثل الموقع، عنوان كامل بلا تقطع، إزالة التكرار، وبطاقات متناسقة دون لاق.",
+  "notesAr": "إصلاح شامل لمطابقة الموقع: ألوان نتفليكس الأسود والأحمر افتراضيًا، زر بحث جديد مثل الموقع، عنوان كامل بلا تقطع، إزالة التكرار، وبطاقات متناسقة دون لاق.",
+  "notesEn": "Full website-parity fix: Netflix black/red by default, new search button like the website, full untruncated title, no duplicated hero, consistent cards, no lag.",
+  "notesFr": "Correction complète d'alignement avec le site : noir/rouge Netflix par défaut, nouveau bouton de recherche comme le site, titre complet, aucun doublon, cartes cohérentes, sans lenteur."
 }
