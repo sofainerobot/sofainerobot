@@ -1,10 +1,10 @@
 {
-  "versionCode": 15,
-  "versionName": "2.4",
+  "versionCode": 16,
+  "versionName": "2.5",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "130b5c2d0d0415d41bf5118714370fd3431404df5cd9efe64f9676711399d847",
-  "notes": "تسجيل دخول حقيقي عبر Gmail وGitHub بعد تفعيل الإدارة، شعارات الأدوات تظهر فورًا عند الدخول، وشعار GitHub في زر الدخول.",
-  "notesAr": "تسجيل دخول حقيقي عبر Gmail وGitHub بعد تفعيل الإدارة، شعارات الأدوات تظهر فورًا عند الدخول، وشعار GitHub في زر الدخول.",
-  "notesEn": "Real Gmail/GitHub sign-in once activated by admin, tool logos appear instantly on entry, GitHub logo on the sign-in button.",
-  "notesFr": "Connexion réelle Gmail/GitHub une fois activée par l'admin, logos des outils instantanés à l'entrée, logo GitHub sur le bouton."
+  "sha256": "9ec90f43016c1c17442c3edd8ada11eb1a1c8e0ae8b38dde35231bec2735e4ba",
+  "notes": "إصلاح قصّ عنوان الشريط العلوي وشعاره، والرسالة الحمراء تختفي وحدها بعد 3 ثوانٍ أو بالضغط عليها.",
+  "notesAr": "إصلاح قصّ عنوان الشريط العلوي وشعاره، والرسالة الحمراء تختفي وحدها بعد 3 ثوانٍ أو بالضغط عليها.",
+  "notesEn": "Toolbar logo and title no longer clipped; red toast auto-hides after 3 seconds or on tap.",
+  "notesFr": "Logo et titre de la barre supérieure non coupés ; message rouge masqué après 3 secondes ou au toucher."
 }
