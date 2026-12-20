@@ -1,10 +1,10 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
+  "versionCode": 10,
+  "versionName": "1.9",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "10211b9ed0a3a3a649933b45c3f642e0d16b7df7a738988dcdf8a42ea7e3f607",
-  "notes": "جدار المربعات المتحرك أصبح مائلًا ويملأ الشاشة كاملة دون فراغ أسود، مع زر أحمر دائري على الجانب للعودة إلى الصفحة الرئيسية، ومقاطع معاينة متحركة من 3 ثوانٍ لكل أداة مميزة.",
-  "notesAr": "جدار المربعات المتحرك أصبح مائلًا ويملأ الشاشة كاملة دون فراغ أسود، مع زر أحمر دائري على الجانب للعودة إلى الصفحة الرئيسية، ومقاطع معاينة متحركة من 3 ثوانٍ لكل أداة مميزة.",
-  "notesEn": "The moving mosaic wall is now tilted and fills the full screen with no black void, plus a red circular side button to return home, and 3-second animated preview clips for each featured tool.",
-  "notesFr": "Le mur mosaïque animé est maintenant incliné et remplit tout l'écran sans vide noir, avec un bouton circulaire rouge sur le côté pour revenir à l'accueil, et des aperçus animés de 3 secondes pour chaque outil à la une."
+  "sha256": "c3496257b8cf02ff76ec311bd896ae4c2906c5deb8d101ce04add2bdd8b578c5",
+  "notes": "زر الرجوع إلى الأعلى في الأسفل ولا يظهر إلا بعد النزول، صفحة تفاصيل نظيفة بأيقونات صغيرة، ومقاطع معاينة بواجهة كل أداة الحقيقية.",
+  "notesAr": "زر الرجوع إلى الأعلى في الأسفل ولا يظهر إلا بعد النزول، صفحة تفاصيل نظيفة بأيقونات صغيرة، ومقاطع معاينة بواجهة كل أداة الحقيقية.",
+  "notesEn": "Back-to-top button at the bottom, appearing only after scrolling; clean details sheet with small icons; preview clips showing each tool's real interface.",
+  "notesFr": "Bouton de retour en haut en bas, visible seulement après défilement ; fiche propre avec petites icônes ; aperçus montrant la vraie interface de chaque outil."
 }
