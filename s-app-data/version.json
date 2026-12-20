@@ -1,10 +1,10 @@
 {
-  "versionCode": 14,
-  "versionName": "2.3",
+  "versionCode": 15,
+  "versionName": "2.4",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "345f65a04ecf240646f32dd249dddc6c68f3cc1101cbf8f7d4246d0315bdff17",
-  "notes": "اقتراح الأداة يصل تلقائيًا إلى الإدارة دون مغادرة التطبيق، وزر الإرسال أصبح «إرسال الطلب».",
-  "notesAr": "اقتراح الأداة يصل تلقائيًا إلى الإدارة دون مغادرة التطبيق، وزر الإرسال أصبح «إرسال الطلب».",
-  "notesEn": "Tool suggestions now reach the admin automatically without leaving the app; the button is now Send request.",
-  "notesFr": "Les propositions d'outils parviennent automatiquement à l'admin sans quitter l'application ; bouton Envoyer la demande."
+  "sha256": "130b5c2d0d0415d41bf5118714370fd3431404df5cd9efe64f9676711399d847",
+  "notes": "تسجيل دخول حقيقي عبر Gmail وGitHub بعد تفعيل الإدارة، شعارات الأدوات تظهر فورًا عند الدخول، وشعار GitHub في زر الدخول.",
+  "notesAr": "تسجيل دخول حقيقي عبر Gmail وGitHub بعد تفعيل الإدارة، شعارات الأدوات تظهر فورًا عند الدخول، وشعار GitHub في زر الدخول.",
+  "notesEn": "Real Gmail/GitHub sign-in once activated by admin, tool logos appear instantly on entry, GitHub logo on the sign-in button.",
+  "notesFr": "Connexion réelle Gmail/GitHub une fois activée par l'admin, logos des outils instantanés à l'entrée, logo GitHub sur le bouton."
 }
