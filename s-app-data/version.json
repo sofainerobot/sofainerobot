@@ -1,10 +1,10 @@
 {
-  "versionCode": 19,
-  "versionName": "2.8",
+  "versionCode": 20,
+  "versionName": "2.9",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "9affc0564fa9eaa899627224d64e520f2f54fb18b81523ba6b3effd2b92324bf",
-  "notes": "إصلاح دخول Gmail: نافذة اختيار حساب Google داخل التطبيق، وإن تعذر تظهر رسالة واضحة داخل التطبيق دون خروج إلى المتصفح.",
-  "notesAr": "إصلاح دخول Gmail: نافذة اختيار حساب Google داخل التطبيق، وإن تعذر تظهر رسالة واضحة داخل التطبيق دون خروج إلى المتصفح.",
-  "notesEn": "Gmail sign-in fix: Google account picker inside the app; if unavailable, a clear in-app message instead of leaving to a browser.",
-  "notesFr": "Correction de la connexion Gmail : sélecteur de compte Google dans l'application ; si indisponible, message clair dans l'application sans sortie vers le navigateur."
+  "sha256": "a1c982a84558001b6f4136a156a5ca5913f78179ac835fdac0bb21a57b67752b",
+  "notes": "إصلاح انهيار دخول Gmail: تضمين مكتبات AndroidX الناقصة، ونافذة اختيار حساب Google داخل التطبيق دون خروج.",
+  "notesAr": "إصلاح انهيار دخول Gmail: تضمين مكتبات AndroidX الناقصة، ونافذة اختيار حساب Google داخل التطبيق دون خروج.",
+  "notesEn": "Gmail sign-in crash fix: missing AndroidX libraries included; Google account picker inside the app without exiting.",
+  "notesFr": "Correction du plantage Gmail : bibliothèques AndroidX manquantes incluses ; sélecteur Google dans l'application sans sortie."
 }
