@@ -1,10 +1,10 @@
 {
-  "versionCode": 11,
-  "versionName": "2.0",
+  "versionCode": 12,
+  "versionName": "2.1",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "b7cea623c88b00588eeb8f2a961a6bec5ec7672b12723ba0f4a57140ec8c989f",
-  "notes": "بطاقات heyweb وLumier وSkrrol AI أصبحت بخلفية واجهتها الحقيقية مثل باقي الأدوات.",
-  "notesAr": "بطاقات heyweb وLumier وSkrrol AI أصبحت بخلفية واجهتها الحقيقية مثل باقي الأدوات.",
-  "notesEn": "heyweb, Lumier and Skrrol AI cards now use their real interface backgrounds like the other tools.",
-  "notesFr": "Les cartes heyweb, Lumier et Skrrol AI utilisent désormais leur vraie interface en arrière-plan comme les autres outils."
+  "sha256": "630841d9430668d2f666a29ab6f5f0ace486899c624445373bbc0b1b3d93bd7d",
+  "notes": "مواقع تفتح داخل التطبيق، وتطبيقات تُحمَّل من داخله، و13 أداة وتطبيقًا جديدًا، ولوحة إدارة لتغيير الإصدارات والروابط وإرسال الإشعارات.",
+  "notesAr": "مواقع تفتح داخل التطبيق، وتطبيقات تُحمَّل من داخله، و13 أداة وتطبيقًا جديدًا، ولوحة إدارة لتغيير الإصدارات والروابط وإرسال الإشعارات.",
+  "notesEn": "Websites open inside the app, apps download from inside it, 13 new tools and apps, and admin controls for versions, links and notifications.",
+  "notesFr": "Les sites s'ouvrent dans l'application, les applications se téléchargent depuis l'application, 13 nouveaux outils et applications, et contrôles admin des versions, liens et notifications."
 }
