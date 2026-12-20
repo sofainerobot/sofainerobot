@@ -1,10 +1,10 @@
 {
-  "versionCode": 18,
-  "versionName": "2.7",
+  "versionCode": 19,
+  "versionName": "2.8",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "5505074eaf07ef397012a53003b5b7a6364c919451fc740b5ddc9ea1c7683977",
-  "notes": "دخول Google داخل التطبيق بنافذة اختيار الحساب دون خروج إلى المتصفح.",
-  "notesAr": "دخول Google داخل التطبيق بنافذة اختيار الحساب دون خروج إلى المتصفح.",
-  "notesEn": "Google sign-in inside the app with the account picker, no browser exit.",
-  "notesFr": "Connexion Google dans l'application, sans sortie vers le navigateur."
+  "sha256": "9affc0564fa9eaa899627224d64e520f2f54fb18b81523ba6b3effd2b92324bf",
+  "notes": "إصلاح دخول Gmail: نافذة اختيار حساب Google داخل التطبيق، وإن تعذر تظهر رسالة واضحة داخل التطبيق دون خروج إلى المتصفح.",
+  "notesAr": "إصلاح دخول Gmail: نافذة اختيار حساب Google داخل التطبيق، وإن تعذر تظهر رسالة واضحة داخل التطبيق دون خروج إلى المتصفح.",
+  "notesEn": "Gmail sign-in fix: Google account picker inside the app; if unavailable, a clear in-app message instead of leaving to a browser.",
+  "notesFr": "Correction de la connexion Gmail : sélecteur de compte Google dans l'application ; si indisponible, message clair dans l'application sans sortie vers le navigateur."
 }
