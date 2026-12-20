@@ -2,9 +2,9 @@
   "versionCode": 10,
   "versionName": "1.9",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "c3496257b8cf02ff76ec311bd896ae4c2906c5deb8d101ce04add2bdd8b578c5",
-  "notes": "زر الرجوع إلى الأعلى في الأسفل ولا يظهر إلا بعد النزول، صفحة تفاصيل نظيفة بأيقونات صغيرة، ومقاطع معاينة بواجهة كل أداة الحقيقية.",
-  "notesAr": "زر الرجوع إلى الأعلى في الأسفل ولا يظهر إلا بعد النزول، صفحة تفاصيل نظيفة بأيقونات صغيرة، ومقاطع معاينة بواجهة كل أداة الحقيقية.",
-  "notesEn": "Back-to-top button at the bottom, appearing only after scrolling; clean details sheet with small icons; preview clips showing each tool's real interface.",
-  "notesFr": "Bouton de retour en haut en bas, visible seulement après défilement ; fiche propre avec petites icônes ; aperçus montrant la vraie interface de chaque outil."
+  "sha256": "8b5ffee0bbaea7abb1d76823aff14538956854539ca4a9d1a2ffe420aab7cc35",
+  "notes": "زر الرجوع إلى الأعلى في الأسفل ولا يظهر إلا بعد النزول، صفحة تفاصيل نظيفة، ومقاطع وبطاقات بواجهة كل أداة الحقيقية.",
+  "notesAr": "زر الرجوع إلى الأعلى في الأسفل ولا يظهر إلا بعد النزول، صفحة تفاصيل نظيفة، ومقاطع وبطاقات بواجهة كل أداة الحقيقية.",
+  "notesEn": "Back-to-top button at the bottom appearing only after scrolling, clean details sheet, and previews/cards with each tool's real interface.",
+  "notesFr": "Bouton de retour en haut en bas visible seulement après défilement, fiche propre, aperçus et cartes avec la vraie interface de chaque outil."
 }
