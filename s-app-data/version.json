@@ -1,10 +1,10 @@
 {
-  "versionCode": 20,
-  "versionName": "2.9",
+  "versionCode": 21,
+  "versionName": "3.0",
   "apkUrl": "https://raw.githubusercontent.com/sofainerobot/sofainerobot/main/s-app-data/s-app.apk.b64",
-  "sha256": "a1c982a84558001b6f4136a156a5ca5913f78179ac835fdac0bb21a57b67752b",
-  "notes": "إصلاح انهيار دخول Gmail: تضمين مكتبات AndroidX الناقصة، ونافذة اختيار حساب Google داخل التطبيق دون خروج.",
-  "notesAr": "إصلاح انهيار دخول Gmail: تضمين مكتبات AndroidX الناقصة، ونافذة اختيار حساب Google داخل التطبيق دون خروج.",
-  "notesEn": "Gmail sign-in crash fix: missing AndroidX libraries included; Google account picker inside the app without exiting.",
-  "notesFr": "Correction du plantage Gmail : bibliothèques AndroidX manquantes incluses ; sélecteur Google dans l'application sans sortie."
+  "sha256": "b589c4b3529f06ac3706926f06d1dbe1f09c0f06e3aeb1711f5334380f96920a",
+  "notes": "شاشة دخول متحركة جديدة بشعار التطبيق وخط القاهرة.",
+  "notesAr": "شاشة دخول متحركة جديدة بشعار التطبيق وخط القاهرة.",
+  "notesEn": "New animated splash screen with the app logo and Cairo font.",
+  "notesFr": "Nouvel écran de démarrage animé avec le logo et la police Cairo."
 }
